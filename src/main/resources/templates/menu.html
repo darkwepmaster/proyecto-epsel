@@ -1,0 +1,521 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Principal - EPSEL S.A.</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        .header {
+            background-color: #005bb5;
+            color: white;
+            padding: 10px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .container {
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h2 {
+            color: #1a437a;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .menu-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .menu-card {
+            width: 300px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: none; /* Oculto por defecto hasta que JS lo muestre según el rol */
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .menu-card h3 {
+            color: #005bb5;
+            margin-top: 0;
+        }
+        .menu-card p {
+            font-size: 14px;
+            color: #666;
+        }
+        .logout-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            background-color: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        .logout-btn:hover {
+            background-color: rgba(255,255,255,0.3);
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 2000; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.5); 
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto; 
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 8px;
+        }
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-modal:hover,
+        .close-modal:focus {
+            color: black;
+            text-decoration: none;
+        }
+        
+        /* Table styles for modals */
+        .modal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .modal-table th, .modal-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .modal-table th {
+            background-color: #005bb5;
+            color: white;
+        }
+        .action-icon {
+            cursor: pointer;
+            font-size: 18px;
+            margin: 0 5px;
+        }
+        
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #55b75b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.2s;
+            font-family: sans-serif;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+        }
+        .wa-icon {
+            width: 28px;
+            height: 28px;
+            filter: brightness(0) invert(1);
+        }
+        
+        /* Sidebar styles */
+        .sidebar {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            background-color: #111;
+            overflow-x: hidden;
+            transition: 0.3s;
+            padding-top: 60px;
+        }
+        .sidebar a {
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 16px;
+            color: #818181;
+            display: block;
+            transition: 0.3s;
+            border-bottom: 1px solid #333;
+        }
+        .sidebar a:hover {
+            color: #f1f1f1;
+            background-color: #333;
+        }
+        .sidebar .closebtn {
+            position: absolute;
+            top: 0;
+            right: 25px;
+            font-size: 36px;
+            margin-left: 50px;
+            border-bottom: none;
+        }
+        .openbtn {
+            font-size: 20px;
+            cursor: pointer;
+            background-color: transparent;
+            color: white;
+            border: none;
+        }
+        .openbtn:hover {
+            color: #ddd;
+        }
+        .sidebar-title {
+            color: white;
+            padding: 0 25px 20px 25px;
+            font-size: 20px;
+            font-weight: bold;
+            border-bottom: 1px solid #333;
+            margin: 0;
+        }
+    
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #55b75b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            z-index: 9999;
+            transition: transform 0.2s;
+            font-family: 'Inter', sans-serif;
+            font-weight: normal;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+        }
+        .wa-icon {
+            width: 28px;
+            height: 28px;
+            filter: brightness(0) invert(1);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-left">
+        <button class="openbtn" onclick="openNav()">☰</button>
+        <img src="/img/logo.png?v=2" alt="Logo" style="width: 30px;">
+        EPSEL S.A. - MENÚ PRINCIPAL
+    </div>
+    <a href="/login" class="logout-btn">Cerrar Sesión</a>
+</div>
+
+<div id="mySidebar" class="sidebar">
+    <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
+    <h3 class="sidebar-title">Menú de Opciones</h3>
+    <a href="/" style="color: white;">🏠 Volver a Inicio</a>
+    <a href="https://www.epsel.com.pe/sue/PortalSaldo" target="_blank">Ver más información de nuestros servicios</a>
+    <a href="javascript:void(0)" onclick="openAyuda()">Ayuda con la página</a>
+    <a href="javascript:void(0)" id="btnGestionUsuarios" onclick="openGestion()">Gestionar usuarios o empleados</a>
+</div>
+
+<div class="container">
+    <h2 id="bienvenidaText">Bienvenido al Sistema</h2>
+    
+    <div class="menu-grid">
+        <!-- Opciones de Admin / Supervisor y Empleado -->
+        <a href="/supervisor" class="menu-card role-admin role-empleado">
+            <h3>Panel Operativo</h3>
+            <p>Ver reclamos pendientes, órdenes en proceso y trabajos completados.</p>
+        </a>
+        <a href="/ordenes" class="menu-card role-admin role-empleado">
+            <h3>Órdenes de Trabajo</h3>
+            <p>Seguimiento y edición de órdenes técnicas asignadas a cuadrillas.</p>
+        </a>
+        <a href="/trazabilidad" class="menu-card role-admin role-empleado role-usuario">
+            <h3>Consultar Trazabilidad</h3>
+            <p>Hacer seguimiento general del estado de los tickets generados.</p>
+        </a>
+        
+        <!-- Opciones de Usuario / Abonado -->
+        <a href="/registro" class="menu-card role-admin role-empleado role-usuario">
+            <h3>Registrar Incidencia</h3>
+            <p>Generar un nuevo ticket para reportar averías (ej. en Chiclayo).</p>
+        </a>
+        <a href="/cierre" class="menu-card role-admin role-empleado">
+            <h3>Cierre de Reclamo</h3>
+            <p>Confirmar la solución técnica y generar acta de conformidad.</p>
+        </a>
+    </div>
+</div>
+
+<!-- Modal Ayuda -->
+<div id="modalAyuda" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeAyuda()">&times;</span>
+        <h2 style="color: #005bb5; text-align: left; margin-bottom: 10px;">Ayuda con la Página</h2>
+        
+        <!-- Admin View: Bandeja de quejas -->
+        <div id="ayudaAdminView" style="display: none;">
+            <p style="color: #666; margin-bottom: 15px;">Bandeja de mensajes y problemas reportados por los usuarios.</p>
+            <table class="modal-table">
+                <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Asunto</th>
+                        <th>Mensaje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>juan.perez@gmail.com</td>
+                        <td>Problemas con ticket</td>
+                        <td>No puedo ver el estado de mi ticket en la página.</td>
+                    </tr>
+                    <tr>
+                        <td>maria.lopez@gmail.com</td>
+                        <td>Página lenta</td>
+                        <td>El sistema tarda mucho en cargar el mapa de incidencias.</td>
+                    </tr>
+                    <tr>
+                        <td>carlos.ruiz@gmail.com</td>
+                        <td>Error de registro</td>
+                        <td>Al subir la foto de la fuga me sale error 500.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- User View: Formulario de queja/ayuda -->
+        <div id="ayudaUserView" style="display: none;">
+            <p style="color: #666;">Si tienes problemas con la página o el sistema, déjanos tu mensaje y el administrador lo revisará.</p>
+            <div style="margin-top: 15px; text-align: left;">
+                <label style="display: block; font-weight: bold; margin-bottom: 5px;">Asunto:</label>
+                <input type="text" id="asuntoQueja" placeholder="Ej. Problema al iniciar sesión" style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 15px;">
+                
+                <label style="display: block; font-weight: bold; margin-bottom: 5px;">Mensaje:</label>
+                <textarea id="mensajeQueja" rows="4" placeholder="Describe tu problema detalladamente aquí..." style="width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 15px; resize: vertical;"></textarea>
+                
+                <button onclick="enviarQueja()" style="background-color: #005bb5; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; font-size: 16px; width: 100%;">Enviar Mensaje</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Gestionar Usuarios -->
+<div id="modalGestion" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeGestion()">&times;</span>
+        <h2 style="color: #005bb5; text-align: left; margin-bottom: 10px;">Gestión de Usuarios</h2>
+        <table class="modal-table" id="tablaUsuarios">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="cuerpoTablaUsuarios">
+                <!-- Se llenará con JavaScript via Fetch API -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+
+    <footer style="background-color: #0088ff; color: white; padding: 40px 20px 20px 20px; margin-top: 50px;">
+        <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 20px; text-align: left;">
+                <img src="/img/logo.png?v=2" alt="Logo EPSEL" style="height: 50px; filter: brightness(0) invert(1);">
+                <div>
+                    <h3 style="margin: 0; font-size: 16px; letter-spacing: 1px;">EMPRESA PRESTADORA DE</h3>
+                    <h3 style="margin: 0; font-size: 16px; letter-spacing: 1px;">SERVICIOS DE SANEAMIENTO</h3>
+                    <h3 style="margin: 0; font-size: 16px; letter-spacing: 1px;">DE LAMBAYEQUE</h3>
+                </div>
+            </div>
+            <p style="max-width: 400px; line-height: 1.6; font-size: 14px; margin-bottom: 40px; color: #e0f0ff;">
+                Contribuir a mejorar la calidad de vida de la población de Lambayeque, brindando servicios de saneamiento eficientes y de calidad.
+            </p>
+            <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; font-size: 13px; color: #e0f0ff;">
+                &copy; 2026 | Todos los Derechos Reservados.
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://api.whatsapp.com/send/?phone=51942813797&text=Me+interesa+comunicarme+con+Epsel+S.A.+&app_absent=0" target="_blank" class="whatsapp-btn">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="wa-icon">
+        Tu gerente te escucha #TeEscucha
+    </a>
+
+<script>
+    // Leer el rol desde localStorage
+    const role = sessionStorage.getItem('userRole') || 'usuario'; // Por defecto usuario
+    
+    const bienvenida = document.getElementById('bienvenidaText');
+    const btnGestion = document.getElementById('btnGestionUsuarios');
+    
+    if (role === 'admin') {
+        bienvenida.textContent = 'Bienvenido Supervisor / Administrador';
+        document.querySelectorAll('.role-admin').forEach(el => el.style.display = 'block');
+    } else if (role === 'empleado') {
+        bienvenida.textContent = 'Bienvenido Técnico de Cuadrilla';
+        document.querySelectorAll('.role-empleado').forEach(el => el.style.display = 'block');
+        if(btnGestion) btnGestion.style.display = 'none';
+    } else {
+        bienvenida.textContent = 'Bienvenido Abonado (Zona Chiclayo)';
+        document.querySelectorAll('.role-usuario').forEach(el => el.style.display = 'block');
+        if(btnGestion) btnGestion.style.display = 'none';
+    }
+
+    function openNav() {
+        document.getElementById("mySidebar").style.width = "300px";
+    }
+
+    function closeNav() {
+        document.getElementById("mySidebar").style.width = "0";
+    }
+
+    function openAyuda() {
+        closeNav();
+        document.getElementById("modalAyuda").style.display = "block";
+        const currentRole = sessionStorage.getItem('userRole') || 'usuario';
+        if (currentRole === 'admin') {
+            document.getElementById("ayudaAdminView").style.display = "block";
+            document.getElementById("ayudaUserView").style.display = "none";
+        } else {
+            document.getElementById("ayudaAdminView").style.display = "none";
+            document.getElementById("ayudaUserView").style.display = "block";
+        }
+    }
+
+    function closeAyuda() {
+        document.getElementById("modalAyuda").style.display = "none";
+    }
+
+    function enviarQueja() {
+        const asunto = document.getElementById("asuntoQueja").value;
+        const msj = document.getElementById("mensajeQueja").value;
+        if(asunto.trim() === "" || msj.trim() === "") {
+            alert("Por favor completa el asunto y el mensaje.");
+            return;
+        }
+        alert("¡Tu mensaje ha sido enviado! El administrador lo revisará pronto.");
+        document.getElementById("asuntoQueja").value = "";
+        document.getElementById("mensajeQueja").value = "";
+        closeAyuda();
+    }
+
+    function openGestion() {
+        closeNav();
+        document.getElementById("modalGestion").style.display = "block";
+        cargarUsuarios();
+    }
+
+    function cargarUsuarios() {
+        fetch('/api/usuarios')
+            .then(res => res.json())
+            .then(usuarios => {
+                const tbody = document.getElementById('cuerpoTablaUsuarios');
+                tbody.innerHTML = '';
+                usuarios.forEach(user => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${user.nombre}</td>
+                        <td>${user.correo}</td>
+                        <td>${user.estado}</td>
+                        <td>
+                            ${user.estado === 'Pendiente' ? `<span class="action-icon" style="color: green;" onclick="validarUsuario(${user.id})">✔️</span>` : ''}
+                            <span class="action-icon" style="color: red;" onclick="borrarUsuario(${user.id})">❌</span>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            })
+            .catch(err => console.error('Error cargando usuarios:', err));
+    }
+
+    function closeGestion() {
+        document.getElementById("modalGestion").style.display = "none";
+    }
+
+    function validarUsuario(id) {
+        if(confirm("¿Estás seguro de validar este usuario?")) {
+            fetch(`/api/usuarios/${id}/validar`, { method: 'PUT' })
+                .then(res => res.json())
+                .then(data => {
+                    if(data.success) {
+                        alert(data.message);
+                        cargarUsuarios(); // Recargar tabla
+                    }
+                });
+        }
+    }
+
+    function borrarUsuario(id) {
+        if(confirm("¿Estás seguro de borrar este usuario permanentemente?")) {
+            fetch(`/api/usuarios/${id}`, { method: 'DELETE' })
+                .then(res => res.json())
+                .then(data => {
+                    if(data.success) {
+                        alert(data.message);
+                        cargarUsuarios(); // Recargar tabla
+                    }
+                });
+        }
+    }
+</script>
+
+</body>
+</html>

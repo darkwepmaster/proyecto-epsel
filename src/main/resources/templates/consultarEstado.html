@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+<style>
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #55b75b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            z-index: 9999;
+            transition: transform 0.2s;
+            font-family: 'Inter', sans-serif;
+            font-weight: normal;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+        }
+        .wa-icon {
+            width: 28px;
+            height: 28px;
+            filter: brightness(0) invert(1);
+        }
+</style>
+</head>
+<body>
+
+
+    <footer style="background-color: #0088ff; color: white; padding: 40px 20px 20px 20px; margin-top: 50px;">
+        <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 20px; text-align: left;">
+                <img src="/img/logo.png?v=2" alt="Logo EPSEL" style="height: 50px; filter: brightness(0) invert(1);">
+                <div>
+                    <h3 style="margin: 0; font-size: 16px; letter-spacing: 1px;">EMPRESA PRESTADORA DE</h3>
+                    <h3 style="margin: 0; font-size: 16px; letter-spacing: 1px;">SERVICIOS DE SANEAMIENTO</h3>
+                    <h3 style="margin: 0; font-size: 16px; letter-spacing: 1px;">DE LAMBAYEQUE</h3>
+                </div>
+            </div>
+            <p style="max-width: 400px; line-height: 1.6; font-size: 14px; margin-bottom: 40px; color: #e0f0ff;">
+                Contribuir a mejorar la calidad de vida de la población de Lambayeque, brindando servicios de saneamiento eficientes y de calidad.
+            </p>
+            <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; font-size: 13px; color: #e0f0ff;">
+                &copy; 2026 | Todos los Derechos Reservados.
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://api.whatsapp.com/send/?phone=51942813797&text=Me+interesa+comunicarme+con+Epsel+S.A.+&app_absent=0" target="_blank" class="whatsapp-btn">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="wa-icon">
+        Tu gerente te escucha #TeEscucha
+    </a>
+
+</body>
+</html>

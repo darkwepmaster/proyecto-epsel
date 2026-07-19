@@ -1,0 +1,318 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Reclamo - EPSEL S.A.</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #fff;
+        }
+        .header {
+            background-color: #005bb5;
+            color: white;
+            padding: 10px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .close-header-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 28px;
+            font-weight: bold;
+            line-height: 1;
+            padding: 0 10px;
+        }
+        .close-header-btn:hover {
+            color: #ddd;
+        }
+        .container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h2 {
+            margin-top: 0;
+            color: #1a437a;
+            font-size: 24px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .btn {
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-green { background-color: #10b981; }
+        .btn-green:hover { background-color: #059669; }
+        .btn-gray { background-color: #6b7280; }
+        .btn-gray:hover { background-color: #4b5563; }
+    
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #55b75b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            z-index: 9999;
+            transition: transform 0.2s;
+            font-family: 'Inter', sans-serif;
+            font-weight: normal;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+        }
+        .wa-icon {
+            width: 28px;
+            height: 28px;
+            filter: brightness(0) invert(1);
+        }
+        
+        /* Success Animation Overlay */
+        .success-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: #000000;
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .check-container {
+            width: 120px;
+            height: 120px;
+        }
+        .checkmark {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 5;
+            stroke: #00ffaa;
+            stroke-miterlimit: 10;
+            box-shadow: inset 0px 0px 0px #00ffaa;
+            animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+        }
+        .checkmark__circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 5;
+            stroke-miterlimit: 10;
+            stroke: #00ffaa;
+            fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        .checkmark__check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+        @keyframes stroke {
+            100% { stroke-dashoffset: 0; }
+        }
+        @keyframes scale {
+            0%, 100% { transform: none; }
+            50% { transform: scale3d(1.1, 1.1, 1); }
+        }
+        @keyframes fill {
+            100% { box-shadow: inset 0px 0px 0px 30px transparent; }
+        }
+        .success-text {
+            color: #00ffaa;
+            margin-top: 30px;
+            font-size: 28px;
+            font-family: Arial, sans-serif;
+            opacity: 0;
+            animation: fadeIn 0.5s ease-in-out 1.2s forwards;
+        }
+        @keyframes fadeIn {
+            100% { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-left">
+        <img src="/img/logo.png?v=2" alt="Logo" style="width: 30px;">
+        EPSEL S.A. - REGISTRO DE RECLAMO
+    </div>
+    <a href="/menu" class="close-header-btn" title="Volver al menú principal">×</a>
+</div>
+
+<div class="container">
+    <h2>Registrar Ticket de<br>Incidencia Operativa</h2>
+    
+    <form id="reclamoForm">
+        <div class="form-group">
+            <label>N° Suministro</label>
+            <input type="text" id="suministro" placeholder="Ingresar N° Suministro">
+        </div>
+        
+        <div class="form-group">
+            <label>DNI Abonado</label>
+            <input type="text" id="dni" placeholder="Ingresar DNI">
+        </div>
+        
+        <div class="form-group">
+            <label>Dirección del Incidente</label>
+            <input type="text" id="direccion" placeholder="Ingresar dirección exacta">
+        </div>
+        
+        <div class="form-group">
+            <label>Tipo de Emergencia Operativa</label>
+            <select id="tipoEmergencia" onchange="validarEmergencia()">
+                <option value="">Seleccionar tipo de emergencia</option>
+                <option value="Colapso de Desagüe">Colapso de Desagüe</option>
+                <option value="Rotura de Tubería">Rotura de Tubería</option>
+                <option value="Falta de Agua">Falta de Agua</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>Descripción del Incidente</label>
+            <textarea id="descripcion" placeholder="Describir detalles de la situación"></textarea>
+        </div>
+        
+        <div class="action-buttons">
+            <button type="submit" class="btn btn-green">➔ Guardar y Generar Ticket</button>
+            <button type="button" class="btn btn-gray" onclick="cancelar()">X Cancelar</button>
+        </div>
+    </form>
+</div>
+
+
+    <footer style="background-color: #0088ff; color: white; padding: 40px 20px 20px 20px; margin-top: 50px;">
+        <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 20px; text-align: left;">
+                <img src="/img/logo.png?v=2" alt="Logo EPSEL" style="height: 50px; filter: brightness(0) invert(1);">
+                <div>
+                    <h3 style="margin: 0; font-size: 16px; letter-spacing: 1px;">EMPRESA PRESTADORA DE</h3>
+                    <h3 style="margin: 0; font-size: 16px; letter-spacing: 1px;">SERVICIOS DE SANEAMIENTO</h3>
+                    <h3 style="margin: 0; font-size: 16px; letter-spacing: 1px;">DE LAMBAYEQUE</h3>
+                </div>
+            </div>
+            <p style="max-width: 400px; line-height: 1.6; font-size: 14px; margin-bottom: 40px; color: #e0f0ff;">
+                Contribuir a mejorar la calidad de vida de la población de Lambayeque, brindando servicios de saneamiento eficientes y de calidad.
+            </p>
+            <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; font-size: 13px; color: #e0f0ff;">
+                &copy; 2026 | Todos los Derechos Reservados.
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://api.whatsapp.com/send/?phone=51942813797&text=Me+interesa+comunicarme+con+Epsel+S.A.+&app_absent=0" target="_blank" class="whatsapp-btn">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="wa-icon">
+        Tu gerente te escucha #TeEscucha
+    </a>
+
+    <!-- Overlay de Animación de Éxito -->
+    <div id="successOverlay" class="success-overlay">
+        <div class="check-container">
+            <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+            </svg>
+        </div>
+        <h2 class="success-text">¡Ticket Generado con Éxito!</h2>
+    </div>
+
+<script>
+    function validarEmergencia() {
+        const val = document.getElementById('tipoEmergencia').value;
+        if(val !== "") {
+            alert("Prioridad seleccionada, sera atendida pronto!!");
+        }
+    }
+    
+    function cancelar() {
+        alert("Tiket cancelado, ingrese los datos correspondientemente de nuevo para que sea valido nuevamente!!!");
+        document.getElementById('reclamoForm').reset();
+    }
+
+    document.getElementById('reclamoForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const suministro = document.getElementById('suministro').value;
+        const dni = document.getElementById('dni').value;
+        
+        if (suministro === "") {
+            alert("Suministro no valido, ingrese nuevamente!!");
+            return;
+        }
+        
+        if (dni === "") {
+            alert("Dni no reconocido, ingrese nuevamente.");
+            return;
+        }
+        
+        // Mostrar overlay de éxito
+        document.getElementById('successOverlay').style.display = 'flex';
+        
+        // Simular envío exitoso limpiando el form y enviando a inicio después de la animación
+        setTimeout(() => {
+            window.location.href = '/menu';
+        }, 2500); // 2.5 segundos para que se aprecie la animación
+    });
+</script>
+
+</body>
+</html>
